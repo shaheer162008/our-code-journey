@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML & SEO Master Class - Complete Textbook</title>
+    <meta name="description" content="Complete HTML and SEO Master Class Syllabus. Learn HTML fundamentals, HTML5 advanced features, best practices, and accessibility standards.">
+    <meta name="keywords" content="HTML, SEO, Web Development, Tutorial, Syllabus, Textbook">
+    <meta name="author" content="Web Academy">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .nav-breadcrumb {
+            background: #f8f9fa;
+            padding: 15px 40px;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .nav-breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+            margin-right: 10px;
+            font-weight: 500;
+        }
+        
+        .nav-breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        main {
+            padding: 40px;
+        }
+        
+        .day-section {
+            margin-bottom: 50px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            border-radius: 5px;
+        }
+        
+        .day-section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .topic {
+            margin-bottom: 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .topic h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .topic h4 {
+            color: #667eea;
+            font-size: 1.2em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .topic p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+            line-height: 1.4;
+            border-left: 4px solid #667eea;
+        }
+        
+        .code-block code {
+            color: #abb2bf;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 20px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .highlight strong {
+            color: #856404;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        tr:hover {
+            background: #f5f7fa;
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .feature-card h4 {
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95em;
+        }
+        
+        .checklist {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .checklist h4 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        .checklist ul {
+            margin-left: 20px;
+        }
+        
+        .checklist li {
+            color: #2e7d32;
+        }
+        
+        .checklist input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        
+        .warning {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            color: #c62828;
+        }
+        
+        .success {
+            background: #c8e6c9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            color: #2e7d32;
+        }
+        
+        .comparison-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .comparison-table > div {
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .correct {
+            background: #c8e6c9;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .incorrect {
+            background: #ffcdd2;
+            border-left: 4px solid #f44336;
+        }
+        
+        .table-of-contents {
+            background: #f5f7fa;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+        }
+        
+        .table-of-contents h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .table-of-contents ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .table-of-contents a {
+            color: #667eea;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        .table-of-contents a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+        
+        .toc-level-2 {
+            margin-left: 30px;
+            margin-top: 8px;
+        }
+        
+        .toc-level-3 {
+            margin-left: 50px;
+            margin-top: 5px;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+        }
+        
+        .resources {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .resources h4 {
+            color: #1565c0;
+            margin-bottom: 15px;
+        }
+        
+        .resources ul {
+            margin-left: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 40px 20px;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            main {
+                padding: 20px;
+            }
+            
+            .day-section {
+                padding: 20px;
+            }
+            
+            .topic {
+                padding: 15px;
+            }
+            
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-table {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>HTML & SEO Master Class</h1>
+            <p>Complete Textbook & Syllabus for Web Development</p>
+        </header>
+        
+        <nav class="nav-breadcrumb">
+            <strong>📚 Course Structure:</strong>
+            <a href="#day1">Day 1: Foundations</a> |
+            <a href="#day2">Day 2: Advanced</a> |
+            <a href="#day3">Day 3: Best Practices</a> |
+            <a href="#checklist">Checklist</a>
+        </nav>
+        
+        <!-- Main Content -->
+        <main>
+            <!-- Table of Contents -->
+            <section class="table-of-contents">
+                <h2>📖 Table of Contents</h2>
+                <ul>
+                    <li>
+                        <a href="#day1">DAY 1: HTML FOUNDATIONS & STRUCTURE</a>
+                        <ul class="toc-level-2">
+                            <li><a href="#1-1">1.1 HTML Basics</a></li>
+                            <li><a href="#1-2">1.2 Semantic HTML5 Elements</a></li>
+                            <li><a href="#1-3">1.3 Common HTML Elements</a></li>
+                            <li><a href="#1-4">1.4 Lists</a></li>
+                            <li><a href="#1-5">1.5 Tables</a></li>
+                            <li><a href="#1-6">1.6 Forms</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#day2">DAY 2: HTML5 ADVANCED FEATURES & SEO BASICS</a>
+                        <ul class="toc-level-2">
+                            <li><a href="#2-1">2.1 Audio and Video</a></li>
+                            <li><a href="#2-2">2.2 Canvas</a></li>
+                            <li><a href="#2-3">2.3 Geolocation API</a></li>
+                            <li><a href="#2-4">2.4 Meta Tags and SEO</a></li>
+                            <li><a href="#2-5">2.5 Header Tags Strategy</a></li>
+                            <li><a href="#2-6">2.6 Image Optimization</a></li>
+                            <li><a href="#2-7">2.7 Schema Markup</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#day3">DAY 3: BEST PRACTICES & ACCESSIBILITY</a>
+                        <ul class="toc-level-2">
+                            <li><a href="#3-1">3.1 Mobile Responsiveness</a></li>
+                            <li><a href="#3-2">3.2 Accessibility (A11Y)</a></li>
+                            <li><a href="#3-3">3.3 Common SEO Mistakes</a></li>
+                            <li><a href="#3-4">3.4 Complete Example</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </section>
+            
+            <!-- DAY 1 -->
+            <section class="day-section" id="day1">
+                <h2>📅 DAY 1: HTML FOUNDATIONS & STRUCTURE</h2>
+                
+                <!-- Topic 1.1 -->
+                <article class="topic" id="1-1">
+                    <h3>1.1 HTML Basics</h3>
+                    
+                    <h4>What is HTML?</h4>
+                    <p><strong>HTML (HyperText Markup Language)</strong> is the standard markup language for creating web pages. It provides structure and meaning to web content using a system of tags and elements.</p>
+                    
+                    <h4>Basic HTML Structure</h4>
+                    <p>Every HTML document starts with this structure:</p>
+                    <div class="code-block"><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My First Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello World!&lt;/h1&gt;
+    &lt;p&gt;This is my first webpage.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+                    
+                    <h4>Structure Explanation</h4>
+                    <ul>
+                        <li><code>&lt;!DOCTYPE html&gt;</code> - Declares the document as HTML5</li>
+                        <li><code>&lt;html&gt;</code> - Root element containing all content</li>
+                        <li><code>&lt;head&gt;</code> - Contains metadata, title, links to stylesheets</li>
+                        <li><code>&lt;meta charset="UTF-8"&gt;</code> - Sets character encoding</li>
+                        <li><code>&lt;meta name="viewport"&gt;</code> - Makes page responsive on mobile</li>
+                        <li><code>&lt;title&gt;</code> - Title shown in browser tab</li>
+                        <li><code>&lt;body&gt;</code> - All visible content goes here</li>
+                    </ul>
+                </article>
+                
+                <!-- Topic 1.2 -->
+                <article class="topic" id="1-2">
+                    <h3>1.2 Semantic HTML5 Elements</h3>
+                    
+                    <p>Semantic HTML gives meaning to content, helping both browsers and developers understand the structure.</p>
+                    
+                    <h4>Common Semantic Elements</h4>
+                    <div class="code-block"><pre><code>&lt;header&gt;
+    &lt;nav&gt;
+        &lt;a href="/"&gt;Home&lt;/a&gt;
+        &lt;a href="/about"&gt;About&lt;/a&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+    &lt;article&gt;
+        &lt;h1&gt;Article Title&lt;/h1&gt;
+        &lt;p&gt;Article content here...&lt;/p&gt;
+    &lt;/article&gt;
+    
+    &lt;section&gt;
+        &lt;h2&gt;Related Topics&lt;/h2&gt;
+        &lt;p&gt;Section content...&lt;/p&gt;
+    &lt;/section&gt;
+    
+    &lt;aside&gt;
+        &lt;h3&gt;Sidebar&lt;/h3&gt;
+        &lt;p&gt;Side information...&lt;/p&gt;
+    &lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+    &lt;p&gt;&copy; 2024 My Website&lt;/p&gt;
+&lt;/footer&gt;</code></pre></div>
+                    
+                    <h4>Why Use Semantic HTML?</h4>
+                    <div class="feature-list">
+                        <div class="feature-card">
+                            <h4>🔍 Improves SEO</h4>
+                            <p>Search engines understand page structure better</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>♿ Better Accessibility</h4>
+                            <p>Screen readers can navigate properly</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>📝 Cleaner Code</h4>
+                            <p>More readable and maintainable</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>📱 Mobile Friendly</h4>
+                            <p>Easier to style responsively</p>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Topic 1.3 -->
+                <article class="topic" id="1-3">
+                    <h3>1.3 Common HTML Elements</h3>
+                    
+                    <h4>Headings</h4>
+                    <div class="code-block"><pre><code>&lt;h1&gt;Main Title - Use Only Once Per Page&lt;/h1&gt;
+&lt;h2&gt;Subheading&lt;/h2&gt;
+&lt;h3&gt;Sub-subheading&lt;/h3&gt;
+&lt;h4&gt;Small heading&lt;/h4&gt;
+&lt;h5&gt;Smaller heading&lt;/h5&gt;
+&lt;h6&gt;Smallest heading&lt;/h6&gt;</code></pre></div>
+                    <div class="highlight">
+                        <strong>⚠️ Important:</strong> Use only ONE &lt;h1&gt; per page for SEO!
+                    </div>
+                    
+                    <h4>Paragraphs and Text</h4>
+                    <div class="code-block"><pre><code>&lt;p&gt;This is a paragraph of text.&lt;/p&gt;
+&lt;p&gt;Paragraphs are automatically separated with space.&lt;/p&gt;
+
+&lt;p&gt;Text with &lt;strong&gt;bold (important)&lt;/strong&gt; and &lt;em&gt;italic (emphasized)&lt;/em&gt;.&lt;/p&gt;
+
+&lt;p&gt;Line breaks:&lt;br&gt;This appears on a new line.&lt;/p&gt;</code></pre></div>
+                    
+                    <h4>Links</h4>
+                    <div class="code-block"><pre><code>&lt;!-- Simple link --&gt;
+&lt;a href="https://example.com"&gt;Click here&lt;/a&gt;
+
+&lt;!-- Link to another page on your site --&gt;
+&lt;a href="/about"&gt;About Us&lt;/a&gt;
+
+&lt;!-- Link with title (shows on hover) --&gt;
+&lt;a href="/contact" title="Contact us for more info"&gt;Contact&lt;/a&gt;
+
+&lt;!-- Link that opens in new tab --&gt;
+&lt;a href="https://example.com" target="_blank"&gt;External Site&lt;/a&gt;</code></pre></div>
+                    
+                    <h4>Images</h4>
+                    <div class="code-block"><pre><code>&lt;!-- Basic image --&gt;
+&lt;img src="photo.jpg" alt="Description of image"&gt;
+
+&lt;!-- Image with width and height --&gt;
+&lt;img src="photo.jpg" alt="Photo" width="300" height="200"&gt;
+
+&lt;!-- Responsive image --&gt;
+&lt;img 
+    src="photo-medium.jpg"
+    srcset="photo-small.jpg 480w, photo-medium.jpg 768w, photo-large.jpg 1200w"
+    alt="Responsive photo"&gt;</code></pre></div>
+                    
+                    <div class="success">
+                        <strong>✅ Why Alt Text is Important:</strong>
+                        <ul style="margin-top: 10px;">
+                            <li>SEO: Search engines read alt text</li>
+                            <li>Accessibility: Screen readers read alt text</li>
+                            <li>UX: Shows if image fails to load</li>
+                        </ul>
+                    </div>
+                </article>
+                
+                <!-- Topic 1.4 -->
+                <article class="topic" id="1-4">
+                    <h3>1.4 Lists</h3>
+                    
+                    <h4>Unordered List (Bullet Points)</h4>
+                    <div class="code-block"><pre><code>&lt;ul&gt;
+    &lt;li&gt;First item&lt;/li&gt;
+    &lt;li&gt;Second item&lt;/li&gt;
+    &lt;li&gt;Third item&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+                    
+                    <h4>Ordered List (Numbered)</h4>
+                    <div class="code-block"><pre><code>&lt;ol&gt;
+    &lt;li&gt;First step&lt;/li&gt;
+    &lt;li&gt;Second step&lt;/li&gt;
+    &lt;li&gt;Third step&lt;/li&gt;
+&lt;/ol&gt;</code></pre></div>
+                    
+                    <h4>Nested Lists</h4>
+                    <div class="code-block"><pre><code>&lt;ul&gt;
+    &lt;li&gt;Fruit
+        &lt;ul&gt;
+            &lt;li&gt;Apple&lt;/li&gt;
+            &lt;li&gt;Banana&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;Vegetables
+        &lt;ul&gt;
+            &lt;li&gt;Carrot&lt;/li&gt;
+            &lt;li&gt;Spinach&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+                    
+                    <h4>Description List</h4>
+                    <div class="code-block"><pre><code>&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;HyperText Markup Language&lt;/dd&gt;
+    
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;Cascading Style Sheets&lt;/dd&gt;
+&lt;/dl&gt;</code></pre></div>
+                </article>
+                
+                <!-- Topic 1.5 -->
+                <article class="topic" id="1-5">
+                    <h3>1.5 Tables</h3>
+                    
+                    <p>Tables organize data in rows and columns:</p>
+                    <div class="code-block"><pre><code>&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Student Name&lt;/th&gt;
+            &lt;th&gt;Math&lt;/th&gt;
+            &lt;th&gt;English&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Ali&lt;/td&gt;
+            &lt;td&gt;85&lt;/td&gt;
+            &lt;td&gt;90&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Fatima&lt;/td&gt;
+            &lt;td&gt;92&lt;/td&gt;
+            &lt;td&gt;95&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></div>
+                    
+                    <h4>Table Elements</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Element</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>&lt;thead&gt;</code></td>
+                                <td>Table header section</td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;tbody&gt;</code></td>
+                                <td>Table body (main data)</td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;tr&gt;</code></td>
+                                <td>Table row</td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;th&gt;</code></td>
+                                <td>Table header cell</td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;td&gt;</code></td>
+                                <td>Table data cell</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </article>
+                
+                <!-- Topic 1.6 -->
+                <article class="topic" id="1-6">
+                    <h3>1.6 Forms</h3>
+                    
+                    <p>Forms collect user input (login, contact, survey, etc.)</p>
+                    <div class="code-block"><pre><code>&lt;form action="/submit" method="POST"&gt;
+    &lt;!-- Text input --&gt;
+    &lt;label for="name"&gt;Full Name:&lt;/label&gt;
+    &lt;input type="text" id="name" name="name" required&gt;
+    
+    &lt;!-- Email input --&gt;
+    &lt;label for="email"&gt;Email:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" required&gt;
+    
+    &lt;!-- Password input --&gt;
+    &lt;label for="password"&gt;Password:&lt;/label&gt;
+    &lt;input type="password" id="password" name="password" required&gt;
+    
+    &lt;!-- Number input --&gt;
+    &lt;label for="age"&gt;Age:&lt;/label&gt;
+    &lt;input type="number" id="age" name="age" min="1" max="120"&gt;
+    
+    &lt;!-- Checkbox --&gt;
+    &lt;label&gt;
+        &lt;input type="checkbox" name="agree"&gt; I agree to terms
+    &lt;/label&gt;
+    
+    &lt;!-- Dropdown --&gt;
+    &lt;label for="country"&gt;Country:&lt;/label&gt;
+    &lt;select id="country" name="country"&gt;
+        &lt;option value=""&gt;Select a country&lt;/option&gt;
+        &lt;option value="pk"&gt;Pakistan&lt;/option&gt;
+        &lt;option value="in"&gt;India&lt;/option&gt;
+    &lt;/select&gt;
+    
+    &lt;!-- Submit button --&gt;
+    &lt;button type="submit"&gt;Submit Form&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+                    
+                    <h4>Form Attributes</h4>
+                    <ul>
+                        <li><code>action</code> - Where to send form data</li>
+                        <li><code>method</code> - GET (show in URL) or POST (hide)</li>
+                        <li><code>name</code> - Identifies the input</li>
+                        <li><code>id</code> - For styling/targeting</li>
+                        <li><code>required</code> - Makes field mandatory</li>
+                        <li><code>placeholder</code> - Hint text in empty field</li>
+                    </ul>
+                </article>
+            </section>
+            
+            <!-- DAY 2 -->
+            <section class="day-section" id="day2">
+                <h2>📅 DAY 2: HTML5 ADVANCED FEATURES & SEO BASICS</h2>
+                
+                <!-- Topic 2.1 -->
+                <article class="topic" id="2-1">
+                    <h3>2.1 Audio and Video</h3>
+                    
+                    <h4>Audio Element</h4>
+                    <div class="code-block"><pre><code>&lt;!-- Basic audio player --&gt;
+&lt;audio controls&gt;
+    &lt;source src="song.mp3" type="audio/mpeg"&gt;
+    Your browser doesn't support audio.
+&lt;/audio&gt;
+
+&lt;!-- Audio with multiple controls --&gt;
+&lt;audio controls loop autoplay muted&gt;
+    &lt;source src="podcast.mp3" type="audio/mpeg"&gt;
+    &lt;source src="podcast.ogg" type="audio/ogg"&gt;
+&lt;/audio&gt;</code></pre></div>
+                    
+                    <h4>Video Element</h4>
+                    <div class="code-block"><pre><code>&lt;video width="640" height="480" controls&gt;
+    &lt;source src="movie.mp4" type="video/mp4"&gt;
+    Your browser doesn't support video.
+&lt;/video&gt;
+
+&lt;!-- Video with poster image --&gt;
+&lt;video width="640" height="480" controls poster="thumbnail.jpg"&gt;
+    &lt;source src="movie.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</code></pre></div>
+                    
+                    <h4>Media Attributes</h4>
+                    <ul>
+                        <li><code>controls</code> - Shows play/pause buttons</li>
+                        <li><code>autoplay</code> - Starts playing automatically</li>
+                        <li><code>loop</code> - Repeats when finished</li>
+                        <li><code>muted</code> - Starts without sound</li>
+                        <li><code>poster</code> - Image shown before video starts</li>
+                    </ul>
+                </article>
+                
+                <!-- Topic 2.4 -->
+                <article class="topic" id="2-4">
+                    <h3>2.4 Meta Tags and SEO</h3>
+                    
+                    <p>Meta tags provide information about the webpage to search engines and browsers.</p>
+                    
+                    <h4>Essential Meta Tags</h4>
+                    <div class="code-block"><pre><code>&lt;head&gt;
+    &lt;!-- Character encoding --&gt;
+    &lt;meta charset="UTF-8"&gt;
+    
+    &lt;!-- Viewport for responsive design --&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    
+    &lt;!-- Page title (most important for SEO) --&gt;
+    &lt;title&gt;Best HTML Tutorial in Pakistan&lt;/title&gt;
+    
+    &lt;!-- Page description (shows in search results) --&gt;
+    &lt;meta name="description" content="Learn HTML and SEO from beginner to advanced"&gt;
+    
+    &lt;!-- Keywords --&gt;
+    &lt;meta name="keywords" content="HTML, CSS, Web Development"&gt;
+    
+    &lt;!-- Author --&gt;
+    &lt;meta name="author" content="Your Name"&gt;
+    
+    &lt;!-- Canonical URL --&gt;
+    &lt;link rel="canonical" href="https://example.com/html-tutorial"&gt;
+&lt;/head&gt;</code></pre></div>
+                    
+                    <h4>Open Graph (Social Media)</h4>
+                    <div class="code-block"><pre><code>&lt;meta property="og:title" content="HTML & SEO Master Class"&gt;
+&lt;meta property="og:description" content="Learn HTML and SEO from scratch"&gt;
+&lt;meta property="og:image" content="https://example.com/thumbnail.jpg"&gt;
+&lt;meta property="og:url" content="https://example.com/course"&gt;
+&lt;meta property="og:type" content="website"&gt;</code></pre></div>
+                </article>
+                
+                <!-- Topic 2.5 -->
+                <article class="topic" id="2-5">
+                    <h3>2.5 Header Tags (H1-H6) SEO Strategy</h3>
+                    
+                    <p>Header tags create hierarchy and help SEO:</p>
+                    
+                    <div class="comparison-table">
+                        <div class="correct">
+                            <strong>✅ CORRECT STRUCTURE</strong>
+                            <div class="code-block"><pre><code>&lt;article&gt;
+    &lt;h1&gt;Complete Guide to HTML&lt;/h1&gt;
+    
+    &lt;h2&gt;Introduction&lt;/h2&gt;
+    &lt;p&gt;Content...&lt;/p&gt;
+    
+    &lt;h2&gt;HTML Basics&lt;/h2&gt;
+    &lt;h3&gt;Understanding Tags&lt;/h3&gt;
+    &lt;p&gt;Content...&lt;/p&gt;
+&lt;/article&gt;</code></pre></div>
+                        </div>
+                        <div class="incorrect">
+                            <strong>❌ WRONG STRUCTURE</strong>
+                            <div class="code-block"><pre><code>&lt;h1&gt;Title&lt;/h1&gt;
+&lt;h3&gt;Skip H2&lt;/h3&gt;
+
+<!-- This hierarchy is bad -->
+<!-- Jumping levels hurts SEO --></code></pre></div>
+                        </div>
+                    </div>
+                    
+                    <h4>Header Tag Rules</h4>
+                    <ol>
+                        <li>Use only ONE &lt;h1&gt; per page</li>
+                        <li>Use headers in order (H1 &gt; H2 &gt; H3)</li>
+                        <li>Don't skip levels</li>
+                        <li>Include keywords naturally</li>
+                        <li>Make headers descriptive</li>
+                    </ol>
+                </article>
+                
+                <!-- Topic 2.6 -->
+                <article class="topic" id="2-6">
+                    <h3>2.6 Image Optimization for SEO</h3>
+                    
+                    <h4>Optimized Image Implementation</h4>
+                    <div class="code-block"><pre><code>&lt;img 
+    src="importance-of-seo.jpg"
+    alt="Infographic showing the importance of SEO"
+    title="Why SEO Matters"
+    loading="lazy"
+    width="800"
+    height="600"
+    srcset="image-small.jpg 480w, image-large.jpg 1200w"&gt;</code></pre></div>
+                    
+                    <h4>Image SEO Best Practices</h4>
+                    <ul>
+                        <li>Use descriptive alt text</li>
+                        <li>Compress images (reduce file size)</li>
+                        <li>Use appropriate formats (JPG, PNG, WebP)</li>
+                        <li>Use responsive images with srcset</li>
+                        <li>Add width and height to prevent layout shift</li>
+                        <li>Use lazy loading for images below the fold</li>
+                    </ul>
+                </article>
+                
+                <!-- Topic 2.7 -->
+                <article class="topic" id="2-7">
+                    <h3>2.7 Schema Markup (Structured Data)</h3>
+                    
+                    <p>Schema markup helps search engines understand content. Use JSON-LD format:</p>
+                    
+                    <h4>Article Schema</h4>
+                    <div class="code-block"><pre><code>&lt;script type="application/ld+json"&gt;
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "HTML & SEO Complete Guide",
+    "description": "Learn HTML and SEO",
+    "image": "https://example.com/image.jpg",
+    "author": {
+        "@type": "Person",
+        "name": "Ali Khan"
+    },
+    "datePublished": "2024-01-15"
+}
+&lt;/script&gt;</code></pre></div>
+                    
+                    <h4>Benefits of Schema Markup</h4>
+                    <ul>
+                        <li>Rich snippets in search results</li>
+                        <li>Better click-through rates</li>
+                        <li>Improved SEO rankings</li>
+                        <li>Better voice search support</li>
+                    </ul>
+                </article>
+            </section>
+            
+            <!-- DAY 3 -->
+            <section class="day-section" id="day3">
+                <h2>📅 DAY 3: BEST PRACTICES & ACCESSIBILITY</h2>
+                
+                <!-- Topic 3.1 -->
+                <article class="topic" id="3-1">
+                    <h3>3.1 Mobile Responsiveness</h3>
+                    
+                    <h4>Viewport Meta Tag (Essential)</h4>
+                    <div class="code-block"><pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre></div>
+                    
+                    <p>This tells mobile browsers to use device width and set initial zoom to 1:1.</p>
+                    
+                    <h4>Responsive Images</h4>
+                    <div class="code-block"><pre><code>&lt;!-- Flexible images that scale --&gt;
+&lt;img src="image.jpg" alt="Description" 
+     style="max-width: 100%; height: auto;"&gt;
+
+&lt;!-- Mobile-first approach --&gt;
+&lt;picture&gt;
+    &lt;source media="(max-width: 480px)" srcset="image-mobile.jpg"&gt;
+    &lt;source media="(max-width: 1024px)" srcset="image-tablet.jpg"&gt;
+    &lt;img src="image-desktop.jpg" alt="Responsive image"&gt;
+&lt;/picture&gt;</code></pre></div>
+                </article>
+                
+                <!-- Topic 3.2 -->
+                <article class="topic" id="3-2">
+                    <h3>3.2 Accessibility (A11Y)</h3>
+                    
+                    <p>Accessibility ensures everyone can use your website, including people with disabilities.</p>
+                    
+                    <h4>Semantic HTML for Accessibility</h4>
+                    <div class="comparison-table">
+                        <div class="correct">
+                            <strong>✅ GOOD - Semantic HTML</strong>
+                            <div class="code-block"><pre><code>&lt;header&gt;
+    &lt;h1&gt;Title&lt;/h1&gt;
+    &lt;nav&gt;
+        &lt;a href="/"&gt;Home&lt;/a&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+    &lt;article&gt;
+        Content...
+    &lt;/article&gt;
+&lt;/main&gt;</code></pre></div>
+                        </div>
+                        <div class="incorrect">
+                            <strong>❌ BAD - Non-semantic</strong>
+                            <div class="code-block"><pre><code>&lt;div class="header"&gt;
+    &lt;div class="title"&gt;
+        Title
+    &lt;/div&gt;
+    &lt;div class="nav"&gt;
+        Menu
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+                        </div>
+                    </div>
+                    
+                    <h4>ARIA and Accessibility Best Practices</h4>
+                    <div class="code-block"><pre><code>&lt;!-- Alt text for images --&gt;
+&lt;img src="chart.png" alt="Sales chart showing 25% growth in Q1"&gt;
+
+&lt;!-- Skip to main content link --&gt;
+&lt;a href="#main-content" class="skip-link"&gt;Skip to main content&lt;/a&gt;
+&lt;main id="main-content"&gt;Content&lt;/main&gt;
+
+&lt;!-- Form with labels --&gt;
+&lt;label for="email"&gt;Email Address:&lt;/label&gt;
+&lt;input type="email" id="email" name="email"&gt;
+
+&lt;!-- ARIA labels --&gt;
+&lt;button aria-label="Close menu"&gt;✕&lt;/button&gt;</code></pre></div>
+                </article>
+                
+                <!-- Topic 3.3 -->
+                <article class="topic" id="3-3">
+                    <h3>3.3 Common SEO Mistakes to Avoid</h3>
+                    
+                    <h4>❌ Mistake 1: Multiple H1 Tags</h4>
+                    <div class="comparison-table">
+                        <div class="incorrect">
+                            <strong>WRONG</strong>
+                            <div class="code-block"><pre><code>&lt;h1&gt;Title 1&lt;/h1&gt;
+&lt;h1&gt;Title 2&lt;/h1&gt;</code></pre></div>
+                        </div>
+                        <div class="correct">
+                            <strong>CORRECT</strong>
+                            <div class="code-block"><pre><code>&lt;h1&gt;Main Title&lt;/h1&gt;
+&lt;h2&gt;Subtitle&lt;/h2&gt;</code></pre></div>
+                        </div>
+                    </div>
+                    
+                    <h4>❌ Mistake 2: Missing Meta Descriptions</h4>
+                    <div class="comparison-table">
+                        <div class="incorrect">
+                            <strong>WRONG</strong>
+                            <div class="code-block"><pre><code>&lt;title&gt;Page&lt;/title&gt;</code></pre></div>
+                        </div>
+                        <div class="correct">
+                            <strong>CORRECT</strong>
+                            <div class="code-block"><pre><code>&lt;title&gt;HTML Tutorial | Learn Web Dev&lt;/title&gt;
+&lt;meta name="description" 
+      content="Complete HTML course"&gt;</code></pre></div>
+                        </div>
+                    </div>
+                    
+                    <h4>❌ Mistake 3: Poor Alt Text</h4>
+                    <div class="comparison-table">
+                        <div class="incorrect">
+                            <strong>WRONG</strong>
+                            <div class="code-block"><pre><code>&lt;img src="photo.jpg" alt="image"&gt;
+&lt;img src="photo.jpg" alt="photo"&gt;</code></pre></div>
+                        </div>
+                        <div class="correct">
+                            <strong>CORRECT</strong>
+                            <div class="code-block"><pre><code>&lt;img src="photo.jpg" 
+     alt="Ali Khan teaching HTML in classroom"&gt;</code></pre></div>
+                        </div>
+                    </div>
+                    
+                    <h4>❌ Other Common Mistakes</h4>
+                    <ul>
+                        <li>Broken links or incorrect URLs</li>
+                        <li>Missing viewport meta tag (no mobile responsiveness)</li>
+                        <li>Large unoptimized images</li>
+                        <li>Not using semantic HTML</li>
+                        <li>Duplicate content without canonical URLs</li>
+                    </ul>
+                </article>
+            </section>
+            
+            <!-- Practice Checklist -->
+            <section class="day-section" id="checklist">
+                <h2>✅ Practice Checklist</h2>
+                
+                <div class="checklist">
+                    <h4>After Day 1 - HTML Foundations:</h4>
+                    <ul>
+                        <li><input type="checkbox"> Create a well-structured HTML page with semantic elements</li>
+                        <li><input type="checkbox"> Build at least one form with various input types</li>
+                        <li><input type="checkbox"> Create an organized data table</li>
+                        <li><input type="checkbox"> Use proper heading hierarchy (one H1, then H2, H3...)</li>
+                    </ul>
+                </div>
+                
+                <div class="checklist">
+                    <h4>After Day 2 - HTML5 & SEO:</h4>
+                    <ul>
+                        <li><input type="checkbox"> Optimize all images with alt text and responsive sizing</li>
+                        <li><input type="checkbox"> Add meta tags (title, description, viewport)</li>
+                        <li><input type="checkbox"> Embed audio/video content properly</li>
+                        <li><input type="checkbox"> Add schema markup to a page</li>
+                    </ul>
+                </div>
+                
+                <div class="checklist">
+                    <h4>After Day 3 - Best Practices:</h4>
+                    <ul>
+                        <li><input type="checkbox"> Create a fully responsive website (mobile & desktop)</li>
+                        <li><input type="checkbox"> Ensure WCAG AA accessibility compliance</li>
+                        <li><input type="checkbox"> Fix all SEO issues</li>
+                        <li><input type="checkbox"> Pass accessibility audit (WAVE, Lighthouse)</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- Resources -->
+            <section class="resources">
+                <h4>🔗 Helpful Resources for Learning</h4>
+                <ul>
+                    <li><strong>Google Search Console</strong> - Check indexing and SEO performance</li>
+                    <li><strong>Lighthouse</strong> - Test performance, SEO, and accessibility</li>
+                    <li><strong>WAVE</strong> - Accessibility checker</li>
+                    <li><strong>Schema.org</strong> - Schema markup generator and documentation</li>
+                    <li><strong>WebAIM</strong> - Contrast checker and accessibility resources</li>
+                    <li><strong>MDN Web Docs</strong> - Complete HTML documentation</li>
+                    <li><strong>W3C Validator</strong> - Validate HTML code</li>
+                </ul>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer>
+            <p><strong>HTML & SEO Master Class Complete Textbook</strong></p>
+            <p>Learn HTML foundations, advanced HTML5 features, SEO optimization, and accessibility best practices</p>
+            <p>&copy; 2024 Web Academy. All rights reserved.</p>
+            <p>Last Updated: January 21, 2026</p>
+        </footer>
+    </div>
+</body>
+</html>
