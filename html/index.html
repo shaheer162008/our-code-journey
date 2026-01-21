@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML & SEO Master Class - Complete Textbook</title>
+    <meta name="description" content="Complete HTML & SEO Master Class textbook covering foundations, advanced features, accessibility, and best practices.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #f0f0f0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+
+        body.dark-mode header {
+            background: #2d2d2d;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.4);
+        }
+
+        #search-box {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            width: 250px;
+            transition: all 0.3s ease;
+        }
+
+        #search-box:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        body.dark-mode #search-box {
+            background: #1a1a1a;
+            color: #f0f0f0;
+            border-color: #444;
+        }
+
+        .toc {
+            position: fixed;
+            left: 20px;
+            top: 200px;
+            width: 250px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-height: 60vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        body.dark-mode .toc {
+            background: #2d2d2d;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .toc.show {
+            display: block;
+        }
+
+        .toc h3 {
+            margin-bottom: 15px;
+            color: #667eea;
+            font-size: 14px;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .toc a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        body.dark-mode .toc a {
+            color: #aaa;
+        }
+
+        .toc a:hover {
+            color: #667eea;
+        }
+
+        main {
+            margin-left: 0;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        body.dark-mode main {
+            background: #1a1a1a;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #667eea;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+            position: relative;
+        }
+
+        body.dark-mode pre {
+            background: #2d2d2d;
+            color: #f0f0f0;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .copy-btn {
+            padding: 5px 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .copy-btn:hover {
+            background: #5568d3;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #e0e0e0;
+            margin: 30px 0;
+        }
+
+        body.dark-mode hr {
+            border-top-color: #444;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #667eea;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            font-size: 20px;
+            z-index: 99;
+        }
+
+        .back-to-top:hover {
+            background: #5568d3;
+            transform: translateY(-5px);
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 10px 15px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+            border-radius: 3px;
+        }
+
+        body.dark-mode .highlight {
+            background: #3d3d1f;
+            border-left-color: #ffb300;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .header-controls {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            #search-box {
+                width: 100%;
+            }
+
+            .toc {
+                position: static;
+                width: 100%;
+                max-height: none;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            h2 {
+                font-size: 1.4em;
+            }
+
+            h3 {
+                font-size: 1.2em;
+            }
+        }
+
+        @media print {
+            .toc, .back-to-top, header {
+                display: none !important;
+            }
+
+            main {
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <!-- Table of Contents -->
+    <div class="toc" id="toc">
+        <h3>📑 Contents</h3>
+        <ul id="toc-list"></ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <main>
+
+<h1 id="html-seo-master-class-complete-textbook">HTML &amp; SEO Master Class - Complete Textbook</h1>
+<hr>
+<h2 id="day-1-html-foundations-structure">DAY 1: HTML FOUNDATIONS &amp; STRUCTURE</h2>
+<h3 id="1-1-html-basics">1.1 HTML Basics</h3>
+<p><strong>What is HTML?</strong>
+HTML (HyperText Markup Language) is the standard markup language for creating web pages. It provides structure and meaning to web content using a system of tags and elements.</p>
+<p><strong>Basic HTML Structure</strong></p>
+<p>Every HTML document starts with this structure:</p>
+<pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE html&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"en"</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"UTF-8"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"viewport"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"width=device-width, initial-scale=1.0"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>My First Page<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Hello World!<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>This is my first webpage.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span>
+</code></pre>
+<p><strong>Explanation:</strong></p>
+<ul>
+<li><code>&lt;!DOCTYPE html&gt;</code> - Declares the document as HTML5</li>
+<li><code>&lt;html&gt;</code> - Root element containing all content</li>
+<li><code>&lt;head&gt;</code> - Contains metadata, title, links to stylesheets</li>
+<li><code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code> - Sets character encoding</li>
+<li><code>&lt;meta name=&quot;viewport&quot;&gt;</code> - Makes page responsive on mobile</li>
+<li><code>&lt;title&gt;</code> - Title shown in browser tab</li>
+<li><code>&lt;body&gt;</code> - All visible content goes here</li>
+</ul>
+<hr>
+<h3 id="1-2-semantic-html5-elements">1.2 Semantic HTML5 Elements</h3>
+<p>Semantic HTML gives meaning to content, helping both browsers and developers understand the structure.</p>
+<p><strong>Common Semantic Elements:</strong></p>
+<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">header</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nav</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/"</span>&gt;</span>Home<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/about"</span>&gt;</span>About<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">main</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">article</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Article Title<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Article content here...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">section</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Related Topics<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Section content...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">aside</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>Sidebar<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Side information...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">aside</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">footer</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>&amp;copy; 2024 My Website<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span>
+</code></pre>
+<p><strong>Why Use Semantic HTML?</strong></p>
+<ul>
+<li>Improves SEO - Search engines understand page structure</li>
+<li>Better accessibility - Screen readers can navigate properly</li>
+<li>Cleaner code - More readable and maintainable</li>
+<li>Mobile friendly - Easier to style responsively</li>
+</ul>
+<hr>
+<h3 id="1-3-common-html-elements">1.3 Common HTML Elements</h3>
+<p><strong>Headings</strong></p>
+<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Main Title - Use Only Once Per Page<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Subheading<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>Sub-subheading<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h4</span>&gt;</span>Small heading<span class="hljs-tag">&lt;/<span class="hljs-name">h4</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h5</span>&gt;</span>Smaller heading<span class="hljs-tag">&lt;/<span class="hljs-name">h5</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h6</span>&gt;</span>Smallest heading<span class="hljs-tag">&lt;/<span class="hljs-name">h6</span>&gt;</span>
+</code></pre>
+<p><strong>Important:</strong> Use only ONE <code>&lt;h1&gt;</code> per page for SEO!</p>
+<p><strong>Paragraphs and Text</strong></p>
+<pre><code class="lang-html"><span class="hljs-symbol">&lt;p&gt;</span>This <span class="hljs-keyword">is</span> <span class="hljs-keyword">a</span> paragraph of text.&lt;/<span class="hljs-keyword">p</span>&gt;
+<span class="hljs-symbol">&lt;p&gt;</span>Paragraphs are automatically separated with space.&lt;/<span class="hljs-keyword">p</span>&gt;
+
+<span class="hljs-symbol">&lt;p&gt;</span>Text with <span class="hljs-symbol">&lt;strong&gt;</span>bold (important)&lt;/strong&gt; <span class="hljs-built_in">and</span> <span class="hljs-symbol">&lt;em&gt;</span>italic (emphasized)&lt;/<span class="hljs-keyword">em</span>&gt;.&lt;/<span class="hljs-keyword">p</span>&gt;
+
+<span class="hljs-symbol">&lt;p&gt;</span>Line <span class="hljs-keyword">break</span><span class="hljs-variable">s:</span><span class="hljs-symbol">&lt;br&gt;</span>This appears <span class="hljs-keyword">on</span> <span class="hljs-keyword">a</span> <span class="hljs-keyword">new</span> <span class="hljs-built_in">line</span>.&lt;/<span class="hljs-keyword">p</span>&gt;
+</code></pre>
+<p><strong>Links</strong></p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- Simple link --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"https://example.com"</span>&gt;</span>Click here<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Link to another page on your site --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/about"</span>&gt;</span>About Us<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Link with title (shows on hover) --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/contact"</span> <span class="hljs-attr">title</span>=<span class="hljs-string">"Contact us for more info"</span>&gt;</span>Contact<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Link that opens in new tab --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"https://example.com"</span> <span class="hljs-attr">target</span>=<span class="hljs-string">"_blank"</span>&gt;</span>External Site<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+</code></pre>
+<p><strong>Images</strong></p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- Basic image --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"photo.jpg"</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">"Description of image"</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Image with width and height --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"photo.jpg"</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">"Photo"</span> <span class="hljs-attr">width</span>=<span class="hljs-string">"300"</span> <span class="hljs-attr">height</span>=<span class="hljs-string">"200"</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Responsive image with srcset (shows different sizes on different devices) --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> 
+    <span class="hljs-attr">src</span>=<span class="hljs-string">"photo-medium.jpg"</span>
+    <span class="hljs-attr">srcset</span>=<span class="hljs-string">"photo-small.jpg 480w, photo-medium.jpg 768w, photo-large.jpg 1200w"</span>
+    <span class="hljs-attr">alt</span>=<span class="hljs-string">"Responsive photo"</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Image with lazy loading (loads only when visible) --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"photo.jpg"</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">"Photo"</span> <span class="hljs-attr">loading</span>=<span class="hljs-string">"lazy"</span>&gt;</span>
+</code></pre>
+<p><strong>Why Alt Text is Important:</strong></p>
+<ul>
+<li>SEO: Search engines read alt text</li>
+<li>Accessibility: Screen readers read alt text for visually impaired users</li>
+<li>User experience: Shows if image fails to load</li>
+</ul>
+<hr>
+<h3 id="1-4-lists">1.4 Lists</h3>
+<p><strong>Unordered List (Bullet Points)</strong></p>
+<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>First item<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Second item<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Third item<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+</code></pre>
+<p>Output:</p>
+<ul>
+<li>First item</li>
+<li>Second item</li>
+<li>Third item</li>
+</ul>
+<p><strong>Ordered List (Numbered)</strong></p>
+<pre><code class="lang-html">&lt;ol&gt;
+    &lt;<span class="hljs-built_in">li</span>&gt;First <span class="hljs-keyword">step</span>&lt;/<span class="hljs-built_in">li</span>&gt;
+    &lt;<span class="hljs-built_in">li</span>&gt;Second <span class="hljs-keyword">step</span>&lt;/<span class="hljs-built_in">li</span>&gt;
+    &lt;<span class="hljs-built_in">li</span>&gt;Third <span class="hljs-keyword">step</span>&lt;/<span class="hljs-built_in">li</span>&gt;
+&lt;/ol&gt;
+</code></pre>
+<p>Output:</p>
+<ol>
+<li>First step</li>
+<li>Second step</li>
+<li>Third step</li>
+</ol>
+<p><strong>Nested Lists</strong></p>
+<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Fruit
+        <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Apple<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Banana<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Vegetables
+        <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Carrot<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Spinach<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+</code></pre>
+<p><strong>Description List</strong></p>
+<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">dl</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">dt</span>&gt;</span>HTML<span class="hljs-tag">&lt;/<span class="hljs-name">dt</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">dd</span>&gt;</span>HyperText Markup Language - used to structure web pages<span class="hljs-tag">&lt;/<span class="hljs-name">dd</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">dt</span>&gt;</span>CSS<span class="hljs-tag">&lt;/<span class="hljs-name">dt</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">dd</span>&gt;</span>Cascading Style Sheets - used to style web pages<span class="hljs-tag">&lt;/<span class="hljs-name">dd</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">dl</span>&gt;</span>
+</code></pre>
+<hr>
+<h3 id="1-5-tables">1.5 Tables</h3>
+<p>Tables organize data in rows and columns.</p>
+<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">table</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">thead</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">th</span>&gt;</span>Student Name<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">th</span>&gt;</span>Math<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">th</span>&gt;</span>English<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">th</span>&gt;</span>Science<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">thead</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">tbody</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Ali<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>85<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>90<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>88<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Fatima<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>92<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>95<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>89<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Hassan<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>78<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>82<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>81<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">tbody</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">table</span>&gt;</span>
+</code></pre>
+<p><strong>Table Elements:</strong></p>
+<ul>
+<li><code>&lt;thead&gt;</code> - Table header section</li>
+<li><code>&lt;tbody&gt;</code> - Table body (main data)</li>
+<li><code>&lt;tfoot&gt;</code> - Table footer (totals, notes)</li>
+<li><code>&lt;tr&gt;</code> - Table row</li>
+<li><code>&lt;th&gt;</code> - Table header cell (bold, centered)</li>
+<li><code>&lt;td&gt;</code> - Table data cell</li>
+</ul>
+<hr>
+<h3 id="1-6-forms">1.6 Forms</h3>
+<p>Forms collect user input (login, contact, survey, etc.)</p>
+<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">action</span>=<span class="hljs-string">"/submit"</span> <span class="hljs-attr">method</span>=<span class="hljs-string">"POST"</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- Text input --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">"name"</span>&gt;</span>Full Name:<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"text"</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"name"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"name"</span> <span class="hljs-attr">required</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Email input --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">"email"</span>&gt;</span>Email:<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"email"</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"email"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"email"</span> <span class="hljs-attr">required</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Password input --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">"password"</span>&gt;</span>Password:<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"password"</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"password"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"password"</span> <span class="hljs-attr">required</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Number input --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">"age"</span>&gt;</span>Age:<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"number"</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"age"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"age"</span> <span class="hljs-attr">min</span>=<span class="hljs-string">"1"</span> <span class="hljs-attr">max</span>=<span class="hljs-string">"120"</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Date input --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">"date"</span>&gt;</span>Date:<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"date"</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"date"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"date"</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Checkbox --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"checkbox"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"agree"</span>&gt;</span> I agree to terms
+    <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Radio buttons --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>Gender:<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"radio"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"gender"</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"male"</span>&gt;</span> Male
+    <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"radio"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"gender"</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"female"</span>&gt;</span> Female
+    <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Dropdown --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">"country"</span>&gt;</span>Country:<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">select</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"country"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"country"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">option</span> <span class="hljs-attr">value</span>=<span class="hljs-string">""</span>&gt;</span>Select a country<span class="hljs-tag">&lt;/<span class="hljs-name">option</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">option</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"pk"</span>&gt;</span>Pakistan<span class="hljs-tag">&lt;/<span class="hljs-name">option</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">option</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"in"</span>&gt;</span>India<span class="hljs-tag">&lt;/<span class="hljs-name">option</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">option</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"us"</span>&gt;</span>USA<span class="hljs-tag">&lt;/<span class="hljs-name">option</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">select</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Text area --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">"message"</span>&gt;</span>Message:<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"message"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"message"</span> <span class="hljs-attr">rows</span>=<span class="hljs-string">"5"</span> <span class="hljs-attr">cols</span>=<span class="hljs-string">"40"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Submit button --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"submit"</span>&gt;</span>Submit Form<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"reset"</span>&gt;</span>Clear Form<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>
+</code></pre>
+<p><strong>Form Attributes:</strong></p>
+<ul>
+<li><code>action</code> - Where to send form data</li>
+<li><code>method</code> - GET (show in URL) or POST (hide)</li>
+<li><code>name</code> - Identifies the input</li>
+<li><code>id</code> - For styling/targeting</li>
+<li><code>required</code> - Makes field mandatory</li>
+<li><code>placeholder</code> - Hint text in empty field</li>
+</ul>
+<hr>
+<h2 id="day-2-html5-advanced-features-seo-basics">DAY 2: HTML5 ADVANCED FEATURES &amp; SEO BASICS</h2>
+<h3 id="2-1-audio-and-video">2.1 Audio and Video</h3>
+<p><strong>Audio Element</strong></p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- Basic audio player --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">audio</span> <span class="hljs-attr">controls</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"song.mp3"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"audio/mpeg"</span>&gt;</span>
+    Your browser doesn't support audio.
+<span class="hljs-tag">&lt;/<span class="hljs-name">audio</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Audio with multiple controls --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">audio</span> <span class="hljs-attr">controls</span> <span class="hljs-attr">loop</span> <span class="hljs-attr">autoplay</span> <span class="hljs-attr">muted</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"podcast.mp3"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"audio/mpeg"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"podcast.ogg"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"audio/ogg"</span>&gt;</span>
+    Your browser doesn't support audio.
+<span class="hljs-tag">&lt;/<span class="hljs-name">audio</span>&gt;</span>
+</code></pre>
+<p><strong>Video Element</strong></p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- Basic video player --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">video</span> <span class="hljs-attr">width</span>=<span class="hljs-string">"640"</span> <span class="hljs-attr">height</span>=<span class="hljs-string">"480"</span> <span class="hljs-attr">controls</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"movie.mp4"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"video/mp4"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"movie.ogg"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"video/ogg"</span>&gt;</span>
+    Your browser doesn't support video.
+<span class="hljs-tag">&lt;/<span class="hljs-name">video</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Video with poster image and autoplay --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">video</span> <span class="hljs-attr">width</span>=<span class="hljs-string">"640"</span> <span class="hljs-attr">height</span>=<span class="hljs-string">"480"</span> <span class="hljs-attr">controls</span> <span class="hljs-attr">poster</span>=<span class="hljs-string">"thumbnail.jpg"</span> <span class="hljs-attr">autoplay</span> <span class="hljs-attr">muted</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"movie.mp4"</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"video/mp4"</span>&gt;</span>
+    Your browser doesn't support video.
+<span class="hljs-tag">&lt;/<span class="hljs-name">video</span>&gt;</span>
+</code></pre>
+<p><strong>Attributes:</strong></p>
+<ul>
+<li><code>controls</code> - Shows play/pause buttons</li>
+<li><code>autoplay</code> - Starts playing automatically</li>
+<li><code>loop</code> - Repeats when finished</li>
+<li><code>muted</code> - Starts without sound</li>
+<li><code>poster</code> - Image shown before video starts</li>
+</ul>
+<hr>
+<h3 id="2-2-canvas">2.2 Canvas</h3>
+<p>Canvas is used for drawing graphics with JavaScript.</p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- Canvas element --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">canvas</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"myCanvas"</span> <span class="hljs-attr">width</span>=<span class="hljs-string">"400"</span> <span class="hljs-attr">height</span>=<span class="hljs-string">"300"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">canvas</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="javascript">
+    <span class="hljs-comment">// Get canvas and context</span>
+    <span class="hljs-keyword">const</span> canvas = <span class="hljs-built_in">document</span>.getElementById(<span class="hljs-string">'myCanvas'</span>);
+    <span class="hljs-keyword">const</span> ctx = canvas.getContext(<span class="hljs-string">'2d'</span>);
+
+    <span class="hljs-comment">// Draw rectangle</span>
+    ctx.fillStyle = <span class="hljs-string">'blue'</span>;
+    ctx.fillRect(<span class="hljs-number">10</span>, <span class="hljs-number">10</span>, <span class="hljs-number">150</span>, <span class="hljs-number">100</span>);
+
+    <span class="hljs-comment">// Draw circle</span>
+    ctx.fillStyle = <span class="hljs-string">'red'</span>;
+    ctx.beginPath();
+    ctx.arc(<span class="hljs-number">300</span>, <span class="hljs-number">150</span>, <span class="hljs-number">50</span>, <span class="hljs-number">0</span>, <span class="hljs-number">2</span> * <span class="hljs-built_in">Math</span>.PI);
+    ctx.fill();
+
+    <span class="hljs-comment">// Draw line</span>
+    ctx.strokeStyle = <span class="hljs-string">'green'</span>;
+    ctx.lineWidth = <span class="hljs-number">2</span>;
+    ctx.beginPath();
+    ctx.moveTo(<span class="hljs-number">10</span>, <span class="hljs-number">200</span>);
+    ctx.lineTo(<span class="hljs-number">390</span>, <span class="hljs-number">200</span>);
+    ctx.stroke();
+
+    <span class="hljs-comment">// Add text</span>
+    ctx.fillStyle = <span class="hljs-string">'black'</span>;
+    ctx.font = <span class="hljs-string">'20px Arial'</span>;
+    ctx.fillText(<span class="hljs-string">'Canvas Drawing'</span>, <span class="hljs-number">150</span>, <span class="hljs-number">250</span>);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+</code></pre>
+<hr>
+<h3 id="2-3-geolocation-api">2.3 Geolocation API</h3>
+<p>Get user&#39;s location (with permission):</p>
+<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">"getLocation()"</span>&gt;</span>Get My Location<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"location"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="javascript">
+    <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">getLocation</span>(<span class="hljs-params"></span>) </span>{
+        <span class="hljs-keyword">if</span> (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(showPosition, showError);
+        } <span class="hljs-keyword">else</span> {
+            <span class="hljs-built_in">document</span>.getElementById(<span class="hljs-string">'location'</span>).innerHTML = 
+                <span class="hljs-string">'Geolocation not supported by browser'</span>;
+        }
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">showPosition</span>(<span class="hljs-params">position</span>) </span>{
+        <span class="hljs-keyword">const</span> latitude = position.coords.latitude;
+        <span class="hljs-keyword">const</span> longitude = position.coords.longitude;
+        <span class="hljs-keyword">const</span> accuracy = position.coords.accuracy;
+
+        <span class="hljs-built_in">document</span>.getElementById(<span class="hljs-string">'location'</span>).innerHTML = 
+            <span class="hljs-string">`Latitude: <span class="hljs-subst">${latitude}</span>&lt;br&gt;Longitude: <span class="hljs-subst">${longitude}</span>&lt;br&gt;Accuracy: <span class="hljs-subst">${accuracy}</span>m`</span>;
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">showError</span>(<span class="hljs-params">error</span>) </span>{
+        <span class="hljs-built_in">document</span>.getElementById(<span class="hljs-string">'location'</span>).innerHTML = 
+            <span class="hljs-string">'Error: User denied location access'</span>;
+    }
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+</code></pre>
+<hr>
+<h3 id="2-4-meta-tags-and-seo">2.4 Meta Tags and SEO</h3>
+<p>Meta tags provide information about the webpage to search engines and browsers.</p>
+<p><strong>Essential Meta Tags</strong></p>
+<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- Character encoding --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"UTF-8"</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Viewport for responsive design --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"viewport"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"width=device-width, initial-scale=1.0"</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Page title (most important for SEO) --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Best HTML Tutorial in Pakistan | Learn Web Development<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Page description (shows in search results) --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"description"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"Complete HTML and SEO course for beginners. Learn semantic HTML, forms, and SEO optimization techniques."</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Keywords (less important now but still useful) --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"keywords"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"HTML, CSS, Web Development, SEO, Tutorial"</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Author --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"author"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"Your Name"</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Language --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"language"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"English"</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Refresh page every 30 seconds --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">http-equiv</span>=<span class="hljs-string">"refresh"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"30"</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Canonical URL (prevents duplicate content issues) --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">"canonical"</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"https://example.com/html-tutorial"</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+</code></pre>
+<p><strong>Open Graph (Social Media)</strong></p>
+<pre><code class="lang-html">&lt;meta <span class="hljs-keyword">property</span>=<span class="hljs-string">"og:title"</span> content=<span class="hljs-string">"HTML &amp; SEO Master Class"</span>&gt;
+&lt;meta <span class="hljs-keyword">property</span>=<span class="hljs-string">"og:description"</span> content=<span class="hljs-string">"Learn HTML and SEO from scratch"</span>&gt;
+&lt;meta <span class="hljs-keyword">property</span>=<span class="hljs-string">"og:image"</span> content=<span class="hljs-string">"https://example.com/thumbnail.jpg"</span>&gt;
+&lt;meta <span class="hljs-keyword">property</span>=<span class="hljs-string">"og:url"</span> content=<span class="hljs-string">"https://example.com/course"</span>&gt;
+&lt;meta <span class="hljs-keyword">property</span>=<span class="hljs-string">"og:type"</span> content=<span class="hljs-string">"website"</span>&gt;
+</code></pre>
+<p><strong>Twitter Card</strong></p>
+<pre><code class="lang-html">&lt;meta <span class="hljs-built_in">name</span>=<span class="hljs-string">"twitter:card"</span> content=<span class="hljs-string">"summary_large_image"</span>&gt;
+&lt;meta <span class="hljs-built_in">name</span>=<span class="hljs-string">"twitter:title"</span> content=<span class="hljs-string">"HTML &amp; SEO Master Class"</span>&gt;
+&lt;meta <span class="hljs-built_in">name</span>=<span class="hljs-string">"twitter:description"</span> content=<span class="hljs-string">"Learn HTML and SEO from scratch"</span>&gt;
+&lt;meta <span class="hljs-built_in">name</span>=<span class="hljs-string">"twitter:image"</span> content=<span class="hljs-string">"https://example.com/thumbnail.jpg"</span>&gt;
+</code></pre>
+<hr>
+<h3 id="2-5-header-tags-h1-h6-seo-strategy">2.5 Header Tags (H1-H6) SEO Strategy</h3>
+<p>Header tags create hierarchy and help SEO:</p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- ✅ CORRECT STRUCTURE --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">article</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Complete Guide to HTML<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- Only ONE H1 per page --&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Introduction to HTML<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>HTML is the foundation of all web pages...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>HTML Basics<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>Understanding Tags<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Tags are the building blocks of HTML...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>Understanding Attributes<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Attributes provide additional information...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Advanced HTML<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>Semantic HTML<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Semantic HTML gives meaning to content...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- ❌ WRONG STRUCTURE (Don't do this) --&gt;</span>
+<span class="hljs-comment">&lt;!-- &lt;h1&gt;Title&lt;/h1&gt;
+&lt;h3&gt;Skip H2&lt;/h3&gt; --&gt;</span>
+<span class="hljs-comment">&lt;!-- Jump in hierarchy is bad for SEO --&gt;</span>
+</code></pre>
+<p><strong>Header Tag Rules:</strong></p>
+<ol>
+<li>Use only ONE <code>&lt;h1&gt;</code> per page</li>
+<li>Use headers in order (H1 &gt; H2 &gt; H3 &gt; H4...)</li>
+<li>Don&#39;t skip levels</li>
+<li>Include keywords naturally</li>
+<li>Make headers descriptive</li>
+</ol>
+<hr>
+<h3 id="2-6-image-optimization-for-seo">2.6 Image Optimization for SEO</h3>
+<p><strong>Proper Image Implementation</strong></p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- Image with all optimization attributes --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> 
+    <span class="hljs-attr">src</span>=<span class="hljs-string">"importance-of-seo.jpg"</span>
+    <span class="hljs-attr">alt</span>=<span class="hljs-string">"Infographic showing the importance of SEO in digital marketing"</span>
+    <span class="hljs-attr">title</span>=<span class="hljs-string">"Why SEO Matters"</span>
+    <span class="hljs-attr">loading</span>=<span class="hljs-string">"lazy"</span>
+    <span class="hljs-attr">width</span>=<span class="hljs-string">"800"</span>
+    <span class="hljs-attr">height</span>=<span class="hljs-string">"600"</span>
+    <span class="hljs-attr">srcset</span>=<span class="hljs-string">"
+        importance-of-seo-small.jpg 480w,
+        importance-of-seo-medium.jpg 768w,
+        importance-of-seo-large.jpg 1200w"</span>
+    <span class="hljs-attr">sizes</span>=<span class="hljs-string">"(max-width: 480px) 100vw, (max-width: 768px) 100vw, 100vw"</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">img</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Responsive image with picture element --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">picture</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">media</span>=<span class="hljs-string">"(max-width: 600px)"</span> <span class="hljs-attr">srcset</span>=<span class="hljs-string">"image-small.jpg"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">media</span>=<span class="hljs-string">"(max-width: 1000px)"</span> <span class="hljs-attr">srcset</span>=<span class="hljs-string">"image-medium.jpg"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"image-large.jpg"</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">"Description"</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">picture</span>&gt;</span>
+</code></pre>
+<p><strong>Image SEO Best Practices:</strong></p>
+<ul>
+<li>Use descriptive alt text</li>
+<li>Compress images (reduce file size)</li>
+<li>Use appropriate formats (JPG for photos, PNG for graphics, WebP for modern browsers)</li>
+<li>Use responsive images with srcset</li>
+<li>Add width and height to prevent layout shift</li>
+<li>Use lazy loading for images below the fold</li>
+<li>Include images in sitemap</li>
+</ul>
+<hr>
+<h3 id="2-7-schema-markup-structured-data-">2.7 Schema Markup (Structured Data)</h3>
+<p>Schema markup helps search engines understand content. Use JSON-LD format:</p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- Article Schema --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"application/ld+json"</span>&gt;</span><span class="actionscript">
+{
+    <span class="hljs-string">"@context"</span>: <span class="hljs-string">"https://schema.org"</span>,
+    <span class="hljs-string">"@type"</span>: <span class="hljs-string">"Article"</span>,
+    <span class="hljs-string">"headline"</span>: <span class="hljs-string">"HTML &amp; SEO Complete Guide"</span>,
+    <span class="hljs-string">"description"</span>: <span class="hljs-string">"Learn HTML and SEO from beginner to advanced level"</span>,
+    <span class="hljs-string">"image"</span>: <span class="hljs-string">"https://example.com/article-image.jpg"</span>,
+    <span class="hljs-string">"author"</span>: {
+        <span class="hljs-string">"@type"</span>: <span class="hljs-string">"Person"</span>,
+        <span class="hljs-string">"name"</span>: <span class="hljs-string">"Ali Khan"</span>
+    },
+    <span class="hljs-string">"datePublished"</span>: <span class="hljs-string">"2024-01-15"</span>,
+    <span class="hljs-string">"dateModified"</span>: <span class="hljs-string">"2024-01-20"</span>
+}
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Organization Schema --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"application/ld+json"</span>&gt;</span><span class="actionscript">
+{
+    <span class="hljs-string">"@context"</span>: <span class="hljs-string">"https://schema.org"</span>,
+    <span class="hljs-string">"@type"</span>: <span class="hljs-string">"Organization"</span>,
+    <span class="hljs-string">"name"</span>: <span class="hljs-string">"Web Academy"</span>,
+    <span class="hljs-string">"url"</span>: <span class="hljs-string">"https://webacademy.com"</span>,
+    <span class="hljs-string">"logo"</span>: <span class="hljs-string">"https://webacademy.com/logo.png"</span>,
+    <span class="hljs-string">"contact"</span>: {
+        <span class="hljs-string">"@type"</span>: <span class="hljs-string">"ContactPoint"</span>,
+        <span class="hljs-string">"contactType"</span>: <span class="hljs-string">"Customer Service"</span>,
+        <span class="hljs-string">"telephone"</span>: <span class="hljs-string">"+92-300-1234567"</span>
+    }
+}
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Product Schema --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"application/ld+json"</span>&gt;</span><span class="actionscript">
+{
+    <span class="hljs-string">"@context"</span>: <span class="hljs-string">"https://schema.org"</span>,
+    <span class="hljs-string">"@type"</span>: <span class="hljs-string">"Product"</span>,
+    <span class="hljs-string">"name"</span>: <span class="hljs-string">"HTML Course"</span>,
+    <span class="hljs-string">"description"</span>: <span class="hljs-string">"Complete HTML and SEO course"</span>,
+    <span class="hljs-string">"price"</span>: <span class="hljs-string">"4999"</span>,
+    <span class="hljs-string">"priceCurrency"</span>: <span class="hljs-string">"PKR"</span>,
+    <span class="hljs-string">"rating"</span>: {
+        <span class="hljs-string">"@type"</span>: <span class="hljs-string">"AggregateRating"</span>,
+        <span class="hljs-string">"ratingValue"</span>: <span class="hljs-string">"4.8"</span>,
+        <span class="hljs-string">"reviewCount"</span>: <span class="hljs-string">"150"</span>
+    }
+}
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+</code></pre>
+<p><strong>Benefits of Schema Markup:</strong></p>
+<ul>
+<li>Rich snippets in search results</li>
+<li>Better click-through rates</li>
+<li>Improved SEO rankings</li>
+<li>Better voice search support</li>
+</ul>
+<hr>
+<h2 id="day-3-best-practices-accessibility">DAY 3: BEST PRACTICES &amp; ACCESSIBILITY</h2>
+<h3 id="3-1-mobile-responsiveness">3.1 Mobile Responsiveness</h3>
+<p><strong>Viewport Meta Tag (Essential)</strong></p>
+<pre><code class="lang-html">&lt;meta <span class="hljs-built_in">name</span>=<span class="hljs-string">"viewport"</span> content=<span class="hljs-string">"width=device-width, initial-scale=1.0"</span>&gt;
+</code></pre>
+<p>This tells mobile browsers to:</p>
+<ul>
+<li>Use device width as viewport width</li>
+<li>Set initial zoom level to 1:1 (no zoom)</li>
+</ul>
+<p><strong>Responsive Images</strong></p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- Flexible images that scale --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"image.jpg"</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">"Description"</span> <span class="hljs-attr">style</span>=<span class="hljs-string">"max-width: 100%; height: auto;"</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Mobile-first approach --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">picture</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- Mobile (0-480px) --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">media</span>=<span class="hljs-string">"(max-width: 480px)"</span> <span class="hljs-attr">srcset</span>=<span class="hljs-string">"image-mobile.jpg"</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- Tablet (481-1024px) --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">media</span>=<span class="hljs-string">"(max-width: 1024px)"</span> <span class="hljs-attr">srcset</span>=<span class="hljs-string">"image-tablet.jpg"</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- Desktop (1025px+) --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"image-desktop.jpg"</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">"Responsive image"</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">picture</span>&gt;</span>
+</code></pre>
+<p><strong>Responsive Text and Layout</strong></p>
+<pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE html&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"UTF-8"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"viewport"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"width=device-width, initial-scale=1.0"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="css">
+        <span class="hljs-selector-tag">body</span> { <span class="hljs-attribute">font-size</span>: <span class="hljs-number">16px</span>; <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>; <span class="hljs-attribute">padding</span>: <span class="hljs-number">20px</span>; }
+        <span class="hljs-selector-tag">h1</span> { <span class="hljs-attribute">font-size</span>: <span class="hljs-number">2em</span>; }
+
+        <span class="hljs-comment">/* Mobile first */</span>
+        <span class="hljs-selector-class">.container</span> { <span class="hljs-attribute">width</span>: <span class="hljs-number">100%</span>; }
+
+        <span class="hljs-comment">/* Tablet */</span>
+        @<span class="hljs-keyword">media</span> (min-width: <span class="hljs-number">768px</span>) {
+            <span class="hljs-selector-class">.container</span> { <span class="hljs-attribute">width</span>: <span class="hljs-number">90%</span>; <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> auto; }
+            <span class="hljs-selector-tag">h1</span> { <span class="hljs-attribute">font-size</span>: <span class="hljs-number">2.5em</span>; }
+        }
+
+        <span class="hljs-comment">/* Desktop */</span>
+        @<span class="hljs-keyword">media</span> (min-width: <span class="hljs-number">1200px</span>) {
+            <span class="hljs-selector-class">.container</span> { <span class="hljs-attribute">width</span>: <span class="hljs-number">1000px</span>; }
+            <span class="hljs-selector-tag">h1</span> { <span class="hljs-attribute">font-size</span>: <span class="hljs-number">3em</span>; }
+        }
+    </span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"container"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Responsive Website<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Adapts to all screen sizes<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span>
+</code></pre>
+<hr>
+<h3 id="3-2-accessibility-a11y-">3.2 Accessibility (A11Y)</h3>
+<p>Accessibility ensures everyone can use your website, including people with disabilities.</p>
+<p><strong>Semantic HTML for Accessibility</strong></p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- ✅ GOOD - Semantic HTML --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">header</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Website Title<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nav</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/"</span>&gt;</span>Home<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/about"</span>&gt;</span>About<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">main</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">article</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Article Title<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Article content...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">footer</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>&amp;copy; 2024<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- ❌ BAD - Non-semantic HTML --&gt;</span>
+<span class="hljs-comment">&lt;!-- &lt;div class="header"&gt;
+    &lt;div class="title"&gt;Website Title&lt;/div&gt;
+    &lt;div class="nav"&gt;
+        &lt;div class="link"&gt;Home&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt; --&gt;</span>
+</code></pre>
+<p><strong>ARIA (Accessible Rich Internet Applications)</strong></p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- Button with ARIA label --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">"Close menu"</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">"closeMenu()"</span>&gt;</span>✕<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Image with alt text (most important) --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"chart.png"</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">"Sales chart showing 25% growth in Q1"</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Skip to main content link --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"#main-content"</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"skip-link"</span>&gt;</span>Skip to main content<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">main</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"main-content"</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- Main content --&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Form with labels --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">"email"</span>&gt;</span>Email Address:<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"email"</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"email"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"email"</span> <span class="hljs-attr">aria-describedby</span>=<span class="hljs-string">"email-help"</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"email-help"</span>&gt;</span>We'll never share your email<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- ARIA live regions for dynamic content --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">aria-live</span>=<span class="hljs-string">"polite"</span> <span class="hljs-attr">aria-atomic</span>=<span class="hljs-string">"true"</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"notifications"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="javascript">
+    <span class="hljs-built_in">document</span>.getElementById(<span class="hljs-string">'notifications'</span>).textContent = <span class="hljs-string">'Item added to cart!'</span>;
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Navigation with ARIA current page --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">nav</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/"</span> <span class="hljs-attr">aria-current</span>=<span class="hljs-string">"page"</span>&gt;</span>Home<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/about"</span>&gt;</span>About<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/contact"</span>&gt;</span>Contact<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+</code></pre>
+<p><strong>Color Contrast</strong></p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- Good contrast (WCAG AA) --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">style</span>=<span class="hljs-string">"color: #000; background: #fff;"</span>&gt;</span>Easy to read text<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Poor contrast (fails accessibility) --&gt;</span>
+<span class="hljs-comment">&lt;!-- &lt;p style="color: #ccc; background: #fff;"&gt;Hard to read text&lt;/p&gt; --&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Check contrast ratio: https://webaim.org/resources/contrastchecker/
+&lt;!-- 4.5:1 for normal text (AA standard)
+&lt;!-- 7:1 for AAA standard</span>
+</code></pre>
+<p><strong>Keyboard Navigation</strong></p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- Using semantic HTML helps keyboard navigation --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span>&gt;</span>Clickable Button<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/page"</span>&gt;</span>Clickable Link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"text"</span> <span class="hljs-attr">placeholder</span>=<span class="hljs-string">"Focusable input"</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Tab order (use sparingly) --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"text"</span> <span class="hljs-attr">tabindex</span>=<span class="hljs-string">"1"</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"text"</span> <span class="hljs-attr">tabindex</span>=<span class="hljs-string">"2"</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"text"</span> <span class="hljs-attr">tabindex</span>=<span class="hljs-string">"3"</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Skip navigation with negative tabindex --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"#main"</span> <span class="hljs-attr">tabindex</span>=<span class="hljs-string">"-1"</span>&gt;</span>Skip to main<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+</code></pre>
+<hr>
+<h3 id="3-3-common-seo-mistakes-to-avoid">3.3 Common SEO Mistakes to Avoid</h3>
+<p><strong>Mistake 1: Multiple H1 Tags</strong></p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- ❌ WRONG --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Title 1<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Title 2<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- ✅ CORRECT --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Main Title<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Subtitle<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+</code></pre>
+<p><strong>Mistake 2: Missing Meta Descriptions</strong></p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- ❌ WRONG --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Page<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- ✅ CORRECT --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Complete HTML Tutorial | Learn Web Development<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"description"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"Learn HTML from beginner to advanced with examples and best practices for SEO optimization."</span>&gt;</span>
+</code></pre>
+<p><strong>Mistake 3: Poor Alt Text</strong></p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- ❌ WRONG --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"photo.jpg"</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">"image"</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"photo.jpg"</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">"photo of a person"</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- ✅ CORRECT --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"photo.jpg"</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">"Ali Khan teaching HTML to students in classroom"</span>&gt;</span>
+</code></pre>
+<p><strong>Mistake 4: Broken Links</strong></p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- ❌ WRONG --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/about-us-page"</span>&gt;</span>About<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span> <span class="hljs-comment">&lt;!-- If page is /about --&gt;</span>
+
+<span class="hljs-comment">&lt;!-- ✅ CORRECT --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/about"</span>&gt;</span>About<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+</code></pre>
+<p><strong>Mistake 5: No Responsive Design</strong></p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- ❌ WRONG --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"UTF-8"</span>&gt;</span>
+<span class="hljs-comment">&lt;!-- Missing viewport meta tag --&gt;</span>
+
+<span class="hljs-comment">&lt;!-- ✅ CORRECT --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"UTF-8"</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"viewport"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"width=device-width, initial-scale=1.0"</span>&gt;</span>
+</code></pre>
+<p><strong>Mistake 6: Unoptimized Images</strong></p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- ❌ WRONG --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">"3mb-photo.jpg"</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">"Photo"</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- ✅ CORRECT --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> 
+    <span class="hljs-attr">src</span>=<span class="hljs-string">"photo-optimized.jpg"</span> 
+    <span class="hljs-attr">alt</span>=<span class="hljs-string">"Detailed description"</span>
+    <span class="hljs-attr">loading</span>=<span class="hljs-string">"lazy"</span>
+    <span class="hljs-attr">width</span>=<span class="hljs-string">"800"</span>
+    <span class="hljs-attr">height</span>=<span class="hljs-string">"600"</span>&gt;</span>
+</code></pre>
+<p><strong>Mistake 7: Not Using Semantic HTML</strong></p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!-- ❌ WRONG --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"header"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"nav"</span>&gt;</span>Menu<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"content"</span>&gt;</span>Article<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- ✅ CORRECT --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">header</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nav</span>&gt;</span>Menu<span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">main</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">article</span>&gt;</span>Article<span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+</code></pre>
+<hr>
+<h3 id="3-4-complete-accessible-seo-optimized-example">3.4 Complete Accessible &amp; SEO-Optimized Example</h3>
+<pre><code class="lang-html"><span class="hljs-meta">&lt;!DOCTYPE html&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"en"</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"UTF-8"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"viewport"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"width=device-width, initial-scale=1.0"</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- SEO Meta Tags --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Learn HTML &amp; SEO - Complete Beginner's Guide 2024<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"description"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"Comprehensive HTML and SEO course. Learn semantic HTML, forms, meta tags, schema markup, and best practices for ranking higher in Google."</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"keywords"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"HTML, SEO, Web Development, Tutorial"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"author"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"Web Academy Pakistan"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">"canonical"</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"https://webacademy.com/html-seo-course"</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Open Graph for Social Media --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">property</span>=<span class="hljs-string">"og:title"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"Learn HTML &amp; SEO - Complete Guide"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">property</span>=<span class="hljs-string">"og:description"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"Master HTML and SEO optimization"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">property</span>=<span class="hljs-string">"og:image"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"https://webacademy.com/course-thumbnail.jpg"</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">property</span>=<span class="hljs-string">"og:url"</span> <span class="hljs-attr">content</span>=<span class="hljs-string">"https://webacademy.com/html-seo-course"</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Schema Markup --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"application/ld+json"</span>&gt;</span><span class="actionscript">
+    {
+        <span class="hljs-string">"@context"</span>: <span class="hljs-string">"https://schema.org"</span>,
+        <span class="hljs-string">"@type"</span>: <span class="hljs-string">"Course"</span>,
+        <span class="hljs-string">"name"</span>: <span class="hljs-string">"HTML &amp; SEO Master Class"</span>,
+        <span class="hljs-string">"description"</span>: <span class="hljs-string">"Learn HTML and SEO from beginner to advanced"</span>,
+        <span class="hljs-string">"instructor"</span>: {
+            <span class="hljs-string">"@type"</span>: <span class="hljs-string">"Person"</span>,
+            <span class="hljs-string">"name"</span>: <span class="hljs-string">"Web Academy Team"</span>
+        },
+        <span class="hljs-string">"price"</span>: <span class="hljs-string">"4999"</span>,
+        <span class="hljs-string">"priceCurrency"</span>: <span class="hljs-string">"PKR"</span>
+    }
+    </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- Skip to main content for accessibility --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"#main-content"</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"skip-link"</span>&gt;</span>Skip to main content<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Header --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">header</span> <span class="hljs-attr">role</span>=<span class="hljs-string">"banner"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">nav</span> <span class="hljs-attr">role</span>=<span class="hljs-string">"navigation"</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">"Main navigation"</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/"</span> <span class="hljs-attr">aria-current</span>=<span class="hljs-string">"page"</span>&gt;</span>Home<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/courses"</span>&gt;</span>Courses<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/about"</span>&gt;</span>About<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"/contact"</span>&gt;</span>Contact<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Main Content --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">main</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"main-content"</span> <span class="hljs-attr">role</span>=<span class="hljs-string">"main"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">article</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>HTML &amp; SEO Master Class<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+
+            <span class="hljs-tag">&lt;<span class="hljs-name">section</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>What You'll Learn<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>HTML5 semantic elements<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>SEO optimization techniques<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Accessibility best practices<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Mobile responsiveness<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+
+            <span class="hljs-tag">&lt;<span class="hljs-name">section</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Course Curriculum<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">ol</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>HTML Basics<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>HTML5 Features<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>SEO Fundamentals<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">ol</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Aside --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">aside</span> <span class="hljs-attr">role</span>=<span class="hljs-string">"complementary"</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">"Course sidebar"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>Quick Facts<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Duration: 3 days<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Level: Beginner to Intermediate<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Price: Rs. 4,999<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">aside</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Footer --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">footer</span> <span class="hljs-attr">role</span>=<span class="hljs-string">"contentinfo"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>&amp;copy; 2024 Web Academy. All rights reserved.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span>
+</code></pre>
+<hr>
+<h2 id="practice-checklist">Practice Checklist</h2>
+<p><strong>After Day 1, students should:</strong></p>
+<ul>
+<li>[ ] Create a well-structured HTML page with semantic elements</li>
+<li>[ ] Build at least one form with various input types</li>
+<li>[ ] Create organized data table</li>
+<li>[ ] Use proper heading hierarchy</li>
+</ul>
+<p><strong>After Day 2, students should:</strong></p>
+<ul>
+<li>[ ] Optimize all images with alt text and responsive sizing</li>
+<li>[ ] Add meta tags (title, description, viewport)</li>
+<li>[ ] Embed audio/video content</li>
+<li>[ ] Add schema markup to a page</li>
+</ul>
+<p><strong>After Day 3, students should:</strong></p>
+<ul>
+<li>[ ] Create a fully responsive website (mobile &amp; desktop)</li>
+<li>[ ] Ensure WCAG AA accessibility compliance</li>
+<li>[ ] Fix all SEO issues</li>
+<li>[ ] Pass accessibility audit tool (WAVE, Lighthouse)</li>
+</ul>
+<hr>
+<h2 id="resources-for-students">Resources for Students</h2>
+<p><strong>Free SEO Tools:</strong></p>
+<ul>
+<li>Google Search Console (check indexing)</li>
+<li>Lighthouse (test performance &amp; SEO)</li>
+<li>WAVE (accessibility checker)</li>
+<li>Schema.org (schema markup generator)</li>
+<li>WebAIM (contrast</li>
+</ul>
